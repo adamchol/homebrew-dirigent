@@ -8,8 +8,8 @@
 class Dirigent < Formula
   desc "Command-line for dirigent: sign in, import sessions, and host players"
   homepage "https://github.com/adamchol/dirigent-0"
-  url "https://github.com/adamchol/dirigent-0/archive/refs/tags/v0.1.19.tar.gz"
-  sha256 "5b4bd8596ee542df501f5ad9e9a88820f9e34c09c343d80d3f0d0e230fed2e47"
+  url "https://github.com/adamchol/dirigent-0/archive/refs/tags/v0.1.20.tar.gz"
+  sha256 "5cae5f162c87906cc5965ed448e18591c3838922672ea9d4bde07a34d7b44698"
   head "https://github.com/adamchol/dirigent-0.git", branch: "master"
 
   depends_on "rust" => :build
