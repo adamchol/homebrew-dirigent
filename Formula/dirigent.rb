@@ -8,8 +8,8 @@
 class Dirigent < Formula
   desc "Command-line for dirigent: sign in, import sessions, and host players"
   homepage "https://github.com/adamchol/dirigent-0"
-  url "https://github.com/adamchol/dirigent-0/archive/refs/tags/v0.1.25.tar.gz"
-  sha256 "53fc5c1aac2b2f7458a1fac627e099c903d2e5d653c27e8a76199d1cb1fbf962"
+  url "https://github.com/adamchol/dirigent-0/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "0a5972354bf3e7d3fdff79647917f37cd02e63b38fbf48284adb5f9974b5317d"
   head "https://github.com/adamchol/dirigent-0.git", branch: "master"
 
   depends_on "rust" => :build
@@ -23,15 +23,15 @@ class Dirigent < Formula
   # The host: players run in process groups of their own, so they outlive it (each holds its
   # session's lease) when the service is stopped or restarted.
   service do
-    run [opt_bin/"dirigent", "host", "run"]
+    run [opt_bin/"dirigent", "worker", "run"]
     keep_alive true
     environment_variables PATH: std_service_path_env
-    log_path var/"log/dirigent-host.log"
-    error_log_path var/"log/dirigent-host.log"
+    log_path var/"log/dirigent-worker.log"
+    error_log_path var/"log/dirigent-worker.log"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/dirigent --version")
-    assert_match "slots", shell_output("#{bin}/dirigent host --help")
+    assert_match "--foreground", shell_output("#{bin}/dirigent worker up --help")
   end
 end
